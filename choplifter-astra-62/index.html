@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#101319" />
+    <title>Choplifter! · Rotor Arcade</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="assets/phaser.min.js"></script>
+    <script defer src="art.js"></script>
+    <script defer src="game.js"></script>
+  </head>
+  <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="heli" viewBox="0 0 32 20">
+          <path
+            fill="currentColor"
+            d="M3 1h21v2h-9v2h3v2h2v3l7-2 1-5h3l-1 9-10 2h-3v2h5v2H3v-2h4v-2H4v-1H2V9h2V7h3V5h6V3H3zm4 7v3h4V7H9zm6-1v4h4V7zm-4 7v2h6v-2z"
+          />
+        </symbol>
+        <symbol id="sound" viewBox="0 0 24 24">
+          <path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14" />
+        </symbol>
+        <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" /></symbol>
+        <symbol id="cross" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="7" />
+          <path d="M12 2v6m0 8v6M2 12h6m8 0h6" />
+        </symbol>
+        <symbol id="keyboard" viewBox="0 0 24 24">
+          <rect x="2" y="5" width="20" height="14" rx="2" />
+          <path d="M5 9h2m2 0h2m2 0h2m2 0h2M5 12h2m2 0h2m2 0h2m2 0h2M8 15h8" />
+        </symbol>
+        <symbol id="clock" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="8" />
+          <path d="M12 7v5l4 2" />
+        </symbol>
+      </defs>
+    </svg>
+    <div id="app">
+      <header>
+        <div class="wrap mast">
+          <a href="./" class="brand" aria-label="Rotor Arcade home"
+            ><span class="brand-icon"
+              ><svg><use href="#heli" /></svg></span
+            >ROTOR<span class="thin">ARCADE</span></a
+          >
+          <div class="tools">
+            <button id="audio" aria-label="Sound" aria-pressed="true">
+              <svg><use href="#sound" /></svg><span id="audioLabel">Sound on</span></button
+            ><button id="full" aria-label="Toggle fullscreen">
+              <svg><use href="#expand" /></svg><span id="fullLabel">Fullscreen</span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <main class="wrap">
+        <div class="gameframe">
+          <div class="hud" aria-label="Mission counters">
+            <div>
+              <span class="stat-label"><i class="dot green"></i>RESCUED</span
+              ><strong id="rescued">00</strong><small>/ 64</small>
+            </div>
+            <div>
+              <span class="stat-label"><i class="dot amber"></i>ON BOARD</span
+              ><strong id="aboard">00</strong><small>/ 16</small>
+            </div>
+            <div>
+              <span class="stat-label"><i class="dot red"></i>LOST</span><strong id="lost">00</strong>
+            </div>
+            <div class="fleet">
+              <span class="stat-label">AIRCRAFT</span
+              ><span id="lives" aria-label="3 aircraft remaining"
+                ><svg><use href="#heli" /></svg><svg><use href="#heli" /></svg
+                ><svg><use href="#heli" /></svg
+              ></span>
+            </div>
+          </div>
+          <section id="stage" aria-label="Choplifter flight area">
+            <div id="screen"></div>
+            <div id="splash">
+              <img id="hero" src="assets/helicopter.webp" alt="" />
+              <div class="intro">
+                <div class="eyebrow">
+                  <i></i><span id="kicker">BRØDERBUND</span><b>/</b><span id="year">1982</span>
+                </div>
+                <h1 id="title">CHOPLIFTER!</h1>
+                <p id="tagline">Behind enemy lines. Bring them home.</p>
+                <div class="action">
+                  <button id="launch">
+                    <span class="play"></span><span id="launchText">Start mission</span></button
+                  ><span class="hint">or press <kbd>ENTER</kbd></span>
+                </div>
+              </div>
+            </div>
+          </section>
+          <div class="statusbar">
+            <span class="status"
+              ><i class="dot green"></i><span id="status" role="status">Awaiting launch</span></span
+            >
+            <div class="timer">
+              <button id="pause" hidden>Ⅱ Pause</button><svg><use href="#clock" /></svg
+              ><span id="time">00:00</span>
+            </div>
+          </div>
+        </div>
+        <div id="touch" aria-label="Touch flight controls">
+          <div>
+            <button data-key="left" aria-label="Fly left">←</button
+            ><button data-key="right" aria-label="Fly right">→</button
+            ><button data-key="up" aria-label="Climb">↑</button
+            ><button data-key="down" aria-label="Descend">↓</button>
+          </div>
+          <div><button data-key="turn">Turn</button><button data-key="fire">Fire</button></div>
+        </div>
+        <div class="notes">
+          <section class="brief">
+            <h2>
+              <svg><use href="#cross" /></svg>Mission briefing
+            </h2>
+            <p>
+              Fly west into enemy territory and rescue <strong>64 hostages</strong> from four barracks.
+              Land nearby to pick them up, then return to the base to bring them to safety.
+            </p>
+            <button class="link" id="manual">Read field manual <span>↗</span></button>
+          </section>
+          <section class="controls">
+            <h2>
+              <svg><use href="#keyboard" /></svg>Flight controls
+            </h2>
+            <div class="keys">
+              <div>
+                <span>Fly</span><span><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd></span>
+              </div>
+              <div><span>Fire</span><kbd>SPACE</kbd></div>
+              <div><span>Turn aircraft</span><kbd>X</kbd></div>
+              <div><span>Pause</span><kbd>P</kbd></div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <dialog id="guide">
+      <div class="dialoghead">
+        <h2>Field manual</h2>
+        <button id="close" aria-label="Close field manual">×</button>
+      </div>
+      <p>
+        <strong>Take off and fly west.</strong> Use the arrow keys or WASD. Release horizontal input to
+        brake. Descend slowly and touch down on clear ground.
+      </p>
+      <p>
+        <strong>Free the hostages.</strong> The first barracks is open. Finish each barracks before
+        shooting open the next one farther west. Land beside them and wait while they board. Bullets and
+        landing skids can hurt people.
+      </p>
+      <p>
+        <strong>Bring them home.</strong> Carry up to 16 people east to the lit pad by the post office.
+        Stay landed while they disembark. Only people delivered to base count as rescued.
+      </p>
+      <p>
+        <strong>Turn and fire.</strong> X cycles through side and nose-on views independently of travel.
+        Hold Space to fire sideways or, when facing forward, down at tanks. Jets join after one delivery
+        and homing mines after two.
+      </p>
+      <p>
+        <strong>Three aircraft.</strong> A crash costs the helicopter and everyone aboard. The mission
+        ends when all 64 hostages are accounted for or your fleet is lost.
+      </p>
+      <p class="credits">
+        Original game by Dan Gorlin, published by Brøderbund in 1982.
+        <a href="https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/games/misc/Choplifter%20Manual.pdf#page=2" target="_blank" rel="noopener">Original instructions</a>
+        · <a href="https://www.youtube.com/watch?v=2KDxRSeDKy8" target="_blank" rel="noopener">Apple II longplay</a>
+      </p>
+    </dialog>
+  </body>
+</html>

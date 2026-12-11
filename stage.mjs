@@ -17,6 +17,10 @@ for (const [game, files] of Object.entries({
   'choplifter-5.4': ['index.html', 'main.js', 'logic.js', 'styles.css'],
   'choplifter-opus-5-5': ['index.html', 'game.js'],
   'choplifter-sol-6-1': ['index.html', 'styles.css', 'game.js', 'mission.js', 'vendor'],
+  'choplifter-fable-5-2': ['index.html', 'game.js'],
+  'choplifter-astra-62': ['index.html', 'style.css', 'art.js', 'game.js', 'assets'],
+  'choplifter-sol-62': ['index.html', 'style.css', 'game.mjs', 'mission.mjs', 'scene-art.mjs', 'lib', 'art'],
+  'choplifter-astra-63': ['index.html', 'style.css', 'art.js', 'flight.js', 'game.js', 'lib'],
 })) {
   await mkdir(resolve(output, game), { recursive: true });
   for (const file of files) await cp(resolve(root, game, file), resolve(output, game, file), { recursive: true });
@@ -47,4 +51,4 @@ await cp(resolve(root, 'choplifter-5.6-sol/dist/client'), sol, { recursive: true
 html = html.replaceAll('/assets/', './assets/').replaceAll('https://www.danielpradilla.info/og.png', 'https://www.danielpradilla.info/projects/choplifter/choplifter-5.6-sol/og.png');
 await writeFile(resolve(sol, 'index.html'), html);
 assert.equal(await readFile(resolve(output, 'choplifter-5.3/index.html'), 'utf8'), await readFile(resolve(root, 'choplifter-5.3/index.html'), 'utf8'));
-console.log(`Staged homepage and nine games: ${output}`);
+console.log(`Staged homepage and thirteen games: ${output}`);

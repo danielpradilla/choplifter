@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>Dustoff — Alpine Air Rescue</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="lib/phaser.min.js"></script>
+  <script type="module" src="game.mjs"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">✚</span><span>ALPINE AIR RESCUE</span></div>
+      <div class="toolbar">
+        <button id="sound" class="tool" type="button" aria-pressed="false">Sound off</button>
+        <button id="pause" class="tool" type="button" disabled>Pause</button>
+      </div>
+    </header>
+
+    <div class="heading">
+      <div>
+        <h1>Dustoff<span>.</span></h1>
+        <p>A side-scrolling helicopter rescue game.</p>
+      </div>
+      <span class="heading-detail">BLACKPINE VALLEY</span>
+    </div>
+
+    <div class="layout">
+      <section class="console" aria-label="Flight console">
+        <dl class="telemetry">
+          <div><dt>Rescued</dt><dd><span id="rescued">00</span><small> / 24</small></dd></div>
+          <div><dt>Onboard</dt><dd><span id="onboard">00</span><small> / 08</small></dd></div>
+          <div><dt>Waiting</dt><dd id="waiting">24</dd></div>
+          <div><dt>Airframes</dt><dd id="airframes" aria-label="3 remaining">◆◆◆</dd></div>
+        </dl>
+        <div class="viewport">
+          <div id="screen" role="img" aria-label="Side view of a rescue helicopter in Blackpine Valley"></div>
+          <div id="overlay" class="overlay">
+            <div class="overlay-inner">
+              <p id="overlay-label" class="eyebrow">Mission briefing</p>
+              <h2 id="overlay-title">Valley<br>evacuation</h2>
+              <p id="overlay-copy">Three shelters are cut off.<br>Bring all 24 people home.</p>
+              <div class="launch-row">
+                <button id="launch" type="button" disabled>Start mission <span aria-hidden="true">↗</span></button>
+                <kbd id="launch-key">ENTER</kbd>
+                <button id="restart" type="button" hidden>Restart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="navigation">
+          <span class="map-label">SECTOR MAP</span>
+          <div class="map" aria-hidden="true">
+            <span class="map-track"></span>
+            <span class="map-base" style="--x:7.14%">+</span>
+            <span class="map-stop" style="--x:30%">A</span>
+            <span class="map-stop" style="--x:56.86%">B</span>
+            <span class="map-stop" style="--x:84.57%">C</span>
+            <span id="map-heli" style="--x:7.14%"></span>
+          </div>
+        </div>
+        <div class="dispatch">
+          <span class="signal" aria-hidden="true"></span>
+          <span id="status" role="status" aria-live="polite">Awaiting takeoff</span>
+          <span id="hull" role="img" aria-label="Hull integrity 3 of 3">HULL <b>▮▮▮</b></span>
+        </div>
+        <div id="touch" class="touch" aria-label="Touch flight controls" inert>
+          <div class="touch-group">
+            <button type="button" data-control="left" aria-label="Fly left">←</button>
+            <button type="button" data-control="right" aria-label="Fly right">→</button>
+            <button type="button" data-control="up" aria-label="Climb">↑</button>
+            <button type="button" data-control="down" aria-label="Descend">↓</button>
+          </div>
+          <div class="touch-group">
+            <button type="button" data-control="turn">Turn</button>
+            <button type="button" data-control="pulse">Pulse</button>
+          </div>
+        </div>
+      </section>
+
+      <aside aria-label="Mission instructions">
+        <section class="briefing">
+          <h2>Flight plan</h2>
+          <ol>
+            <li><span class="step" aria-hidden="true">01</span><div><strong>Find a shelter</strong><p>Fly east to A, B, or C. Avoid patrol drones and ground fire.</p></div></li>
+            <li><span class="step" aria-hidden="true">02</span><div><strong>Land and load</strong><p>Slow down, land in the marked clearing, and wait for up to eight people to board.</p></div></li>
+            <li><span class="step" aria-hidden="true">03</span><div><strong>Return to base</strong><p>Fly west. Land on the lit pad to unload and repair.</p></div></li>
+          </ol>
+        </section>
+        <section class="controls">
+          <h2>Controls</h2>
+          <dl>
+            <div><dt>Fly</dt><dd><kbd>↑ ↓ ← →</kbd> <kbd>WASD</kbd></dd></div>
+            <div><dt>Pulse</dt><dd><kbd>SPACE</kbd></dd></div>
+            <div><dt>Turn to face front</dt><dd><kbd>X</kbd></dd></div>
+            <div><dt>Pause</dt><dd><kbd>P</kbd> <kbd>ESC</kbd></dd></div>
+          </dl>
+          <p>Face front to pulse downward at ground hazards.</p>
+        </section>
+      </aside>
+    </div>
+
+    <footer>
+      <span>Inspired by Dan Gorlin’s 1982 <cite>Choplifter</cite>.</span>
+      <a href="https://www.youtube.com/watch?v=2KDxRSeDKy8">Apple II gameplay reference ↗</a>
+    </footer>
+    <noscript><p>Enable JavaScript to play Dustoff.</p></noscript>
+  </main>
+</body>
+</html>

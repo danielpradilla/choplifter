@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#171431">
+  <title>Skyhook · Alpine Rescue</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preload" href="lib/press-start.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<main id="game">
+  <div id="scene" aria-hidden="true"></div>
+  <header>
+    <div id="record">
+      <svg viewBox="0 0 18 17" aria-hidden="true">
+        <path fill="#f88a30" d="M1 2h16v5h-2v2h-3v2h-2v3h3v2H5v-2h3v-3H6V9H3V7H1z"/>
+        <path fill="#ffdb57" d="M4 1h10v6h-2v2h-2v1H7V9H6V7H4zM5 13h8v2H5z"/>
+        <path fill="#fffbb4" d="M4 1h10v1H4zM6 3h1v3H6zM1 2h3v1H1zM14 2h3v1h-3z"/>
+        <path fill="#231c48" d="M2 3h2v4H3V6H2zM14 3h2v3h-1v1h-1z"/>
+      </svg>
+      <div>Best time<strong id="best">--:--</strong></div>
+    </div>
+    <div id="stats" hidden>
+      <div id="hearts" aria-label="3 lives"></div>
+      <div role="status">Rescued<strong id="saved">0/12</strong></div>
+      <div role="status">On board<strong id="aboard">0/4</strong></div>
+      <div id="charge">Pulse<strong id="pulse">Ready</strong></div>
+      <div>Time<strong id="clock">00:00</strong></div>
+    </div>
+    <nav aria-label="Game">
+      <button id="pause" class="icon" aria-label="Pause" title="Pause (P)" hidden>
+        <svg viewBox="0 0 16 16"><path d="M3 2h4v12H3zM10 2h4v12h-4z"/></svg>
+      </button>
+      <button id="sound" class="icon" aria-label="Mute sound" title="Mute sound (M)">
+        <svg viewBox="0 0 16 16">
+          <path d="M1 6h3V5h1V4h1V3h2v10H6v-1H5v-1H4v-1H1z"/>
+          <path id="waves" d="M10 5h1v1h1v4h-1v1h-1zM12 2h1v1h1v2h1v6h-1v2h-1v1h-1v-2h1v-2h1V6h-1V4h-1z"/>
+          <path id="muted" d="M10 5h2v2h1V5h2v2h-1v2h1v2h-2V9h-1v2h-2V9h1V7h-1z"/>
+        </svg>
+      </button>
+      <button id="full" class="icon" aria-label="Enter fullscreen" title="Fullscreen (F)">
+        <svg viewBox="0 0 16 16"><path d="M1 1h5v2H3v3H1zM10 1h5v5h-2V3h-3zM1 10h2v3h3v2H1zM13 10h2v5h-5v-2h3z"/></svg>
+      </button>
+    </nav>
+  </header>
+  <section id="menu" aria-label="Title screen">
+    <h1 id="title" aria-label="Skyhook"><span class="sr">Skyhook</span></h1>
+    <div id="subtitle"><i></i>Alpine Rescue<i></i></div>
+    <div class="actions">
+      <button id="start" class="primary" disabled>
+        <svg viewBox="0 0 12 14"><path d="M1 0h2v2h3v2h3v2h2v2H9v2H6v2H3v2H1z"/></svg>
+        Start mission
+      </button>
+      <button class="link" id="help">
+        <svg viewBox="0 0 16 14"><path fill-rule="evenodd" d="M0 1h6v1h4V1h6v12h-6v1H6v-1H0zM2 3v8h4v1h1V4H6V3zM9 4v8h1v-1h4V3h-4v1z"/></svg>
+        How to play
+      </button>
+    </div>
+  </section>
+  <div id="flight" hidden>
+    <div id="guide"></div>
+    <div id="touch">
+      <div class="pad">
+        <button data-key="ArrowLeft" aria-label="Fly left"></button>
+        <button data-key="ArrowUp" aria-label="Climb"></button>
+        <button data-key="ArrowDown" aria-label="Descend"></button>
+        <button data-key="ArrowRight" aria-label="Fly right"></button>
+      </div>
+      <div class="tools">
+        <button data-key="KeyX">Pulse</button>
+        <button data-key="Space">Winch</button>
+      </div>
+    </div>
+  </div>
+  <dialog id="panel" aria-labelledby="heading">
+    <h2 id="heading"></h2>
+    <div id="instructions">
+      <p>Bring 12 hikers back to the helipad. Your helicopter carries four at a time.</p>
+      <dl>
+        <dt>Fly</dt><dd>Use the arrow keys or WASD. Release to hover.</dd>
+        <dt>Winch</dt><dd>Hover over a camp. Hold Space while the hikers climb aboard, or land on the pad.</dd>
+        <dt>Pulse</dt><dd>Press X to stun nearby drones. The pulse takes 3 seconds to recharge.</dd>
+        <dt>Return</dt><dd>Land on the H at base and wait for everyone to get off. Avoid the water.</dd>
+      </dl>
+      <p class="keys">P to pause &nbsp; M for sound &nbsp; F for fullscreen</p>
+    </div>
+    <p id="result"></p>
+    <button id="continue" class="primary">Back</button>
+    <button id="secondary" class="link">Main menu</button>
+  </dialog>
+  <noscript>Enable JavaScript to fly Skyhook.</noscript>
+</main>
+<script src="lib/phaser.min.js"></script>
+<script src="art.js"></script>
+<script src="flight.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
