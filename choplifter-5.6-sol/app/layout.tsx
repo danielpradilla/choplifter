@@ -32,6 +32,15 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
+      <head>
+        <script async data-cfasync="false" src="https://www.googletagmanager.com/gtag/js?id=G-XYG5QF5DZL"></script>
+        <script data-cfasync="false" dangerouslySetInnerHTML={{ __html: `
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          if(window.self===window.top) gtag('config', 'G-XYG5QF5DZL');
+        ` }} />
+      </head>
       <body>{children}</body>
     </html>
   );
